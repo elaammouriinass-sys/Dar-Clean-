@@ -1,10 +1,10 @@
 /* =========================================================
-   Éclat Nettoyage — script principal
+   DarClean — script principal
    Modifiez les informations ci-dessous pour adapter le site.
    ========================================================= */
 
 const CONFIG = {
-  entreprise: "Éclat Nettoyage",
+  entreprise: "DarClean",
   // Numéro au format international, sans espaces ni "+" pour WhatsApp (ex. 212600000000)
   whatsappNumero: "212600000000",
   telephoneAffiche: "+212 6 00 00 00 00",
@@ -86,7 +86,7 @@ const CONFIG = {
   ],
 
   // Version arabe (page ar.html)
-  entrepriseAr: "إكلات للتنظيف",
+  entrepriseAr: "دار كلين | DarClean",
   zoneAr: "المدينة والضواحي",
   tarifsAr: [
     {
