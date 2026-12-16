@@ -1,41 +1,32 @@
-# Guide : modifier les prix, les photos et les avis
+# Modifier les prix et les photos de DarClean
 
-Le site lit ses contenus dans le dossier `data/` :
+L'espace d'administration est disponible à l'adresse **https://dar-clean.vercel.app/admin/**. Le lien « Modifier les prix et les photos » se trouve aussi en bas du site.
 
-| Fichier | Contenu |
-|---|---|
-| `data/tarifs.json` | Tarifs (français et arabe) |
-| `data/avis.json` | Avis clients (français et arabe) |
-| `data/site.json` | Nom, téléphone, WhatsApp, e-mail, réseaux, zone |
-| `data/photos.json` | Photos du site (accueil, services, avant/après) |
+## Connexion
 
-Les photos sont dans le dossier `images/`.
+1. Ouvrez [l'administration DarClean](https://dar-clean.vercel.app/admin/).
+2. Cliquez sur **Login with GitHub**.
+3. Connectez-vous avec le compte GitHub qui a accès au dépôt DarClean, puis autorisez l'accès demandé.
 
-## Mise en place (une seule fois)
+## Changer les prix
 
-1. **GitHub** : créez un dépôt (privé ou public) et envoyez-y le contenu du dossier `nettoyage-site`.
-2. **Netlify** : créez un compte sur netlify.com, cliquez sur *Add new site → Import an existing project*, choisissez le dépôt GitHub. Aucune commande de build n'est nécessaire.
-3. **Netlify Identity** : dans le site Netlify, allez dans *Integrations → Identity*, cliquez sur *Enable Identity*. Puis dans *Identity → Services → Git Gateway*, cliquez sur *Enable Git Gateway*.
-4. **Inscription** : dans *Identity*, cliquez sur *Invite users* et invitez votre adresse e-mail. Ouvrez le lien reçu et créez votre mot de passe.
-5. **Rien à modifier dans `admin/config.yml`** : il utilise déjà `git-gateway`.
+1. Dans le menu, ouvrez **Tarifs**.
+2. Choisissez **Tarifs français** ou **Tarifs arabes**.
+3. Ouvrez une catégorie pour modifier son nom, sa description, son prix de départ ou ses lignes de prix.
+4. Cliquez sur **Publish** pour enregistrer. Vercel publie automatiquement les changements sur le site.
 
-## Utiliser l'administration
+## Remplacer une photo
 
-1. Ouvrez `https://VOTRE-SITE.netlify.app/admin/`.
-2. Connectez-vous avec votre e-mail et votre mot de passe.
-3. Choisissez ce que vous voulez modifier :
-   - **Tarifs** : ajoutez, supprimez ou changez un prix, une catégorie ou une ligne de prix.
-   - **Avis clients** : ajoutez un avis, changez la note ou le texte.
-   - **Photos du site** : remplacez une photo en la téléchargeant depuis votre téléphone.
-   - **Coordonnées** : téléphone, WhatsApp, e-mail, réseaux, zone.
-4. Cliquez sur **Publier**. Le site se met à jour automatiquement en 1 à 2 minutes.
+1. Ouvrez **Photos du site**.
+2. Choisissez le champ à modifier : photo d'accueil, canapé, fauteuil, tapis, moquette ou image Avant / Après.
+3. Cliquez sur l'image puis téléversez une photo depuis votre ordinateur ou téléphone.
+4. Vérifiez le bon champ, puis cliquez sur **Publish**.
 
-## Conseils pour les photos
+Pour le comparatif Avant / Après, choisissez deux photos du même textile, prises sous un angle et un éclairage proches. Utilisez des photos que DarClean a le droit de publier.
 
-- Format JPG ou PNG, de préférence moins de 1 Mo.
-- Pour un comparatif avant/après, utilisez deux photos du **même** textile, prises sous le **même** angle.
-- Les photos avant/après doivent être vos propres photos de chantier.
+## Autres contenus
 
-## Numéro WhatsApp
+- **Coordonnées et informations** : téléphone, WhatsApp, e-mail, réseaux sociaux et zone d'intervention.
+- **Avis clients** : modifier les avis existants ou ajouter un avis confirmé par le client.
 
-Dans *Coordonnées*, le champ « Numéro WhatsApp » s'écrit sans `+` ni espaces : par exemple `212600000000`.
+Les modifications sont enregistrées dans GitHub et déployées par Vercel. Si la connexion GitHub échoue, l'administration doit être configurée avec les identifiants OAuth du projet Vercel. Ne partagez jamais les clés secrètes OAuth.
