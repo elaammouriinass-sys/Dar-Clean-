@@ -1,7 +1,10 @@
 # Configuration de l'administration (Decap CMS) — voir GUIDE-ADMIN.md
 backend:
-  name: git-gateway
+  name: github
+  repo: elaammouriinass-sys/Dar-Clean-
   branch: main
+  base_url: https://dar-clean.vercel.app
+  auth_endpoint: api/auth
 
 media_folder: "images"
 public_folder: "images"
