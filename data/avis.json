@@ -1,0 +1,42 @@
+{
+  "fr": [
+    {
+      "texte": "Mon canapé en tissu avait des taches anciennes. Le résultat est impressionnant et l'équipe a été très ponctuelle.",
+      "nom": "Sara B.",
+      "ville": "Cliente à domicile",
+      "note": 5
+    },
+    {
+      "texte": "Un tapis berbère remis à neuf. Ils ont pris le temps d'expliquer la méthode et le séchage a été rapide.",
+      "nom": "Youssef A.",
+      "ville": "Cliente à domicile",
+      "note": 5
+    },
+    {
+      "texte": "Matelas assaini et odeurs parties. Service sérieux, propre et professionnel du début à la fin.",
+      "nom": "Imane K.",
+      "ville": "Cliente à domicile",
+      "note": 5
+    }
+  ],
+  "ar": [
+    {
+      "texte": "كانت أريكتي من القماش مليئة ببقع قديمة. النتيجة مذهلة والفريق كان في الموعد تماماً.",
+      "nom": "سارة ب.",
+      "ville": "عميلة في منزلها",
+      "note": 5
+    },
+    {
+      "texte": "سجادة أمازيغية أعادوا إليها بريقها. شرحوا الطريقة بوضوح وجفّت السجادة بسرعة.",
+      "nom": "يوسف ع.",
+      "ville": "عميل في منزله",
+      "note": 5
+    },
+    {
+      "texte": "المرتبة أصبحت نظيفة والروائح اختفت. خدمة جادة ونظيفة من البداية إلى النهاية.",
+      "nom": "إيمان ك.",
+      "ville": "عميلة في منزلها",
+      "note": 5
+    }
+  ]
+}

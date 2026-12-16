@@ -1,0 +1,101 @@
+# Configuration de l'administration (Decap CMS) — voir GUIDE-ADMIN.md
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images"
+public_folder: "images"
+publish_mode: simple
+
+collections:
+  - name: "site"
+    label: "Coordonnées et informations"
+    file: "data/site.json"
+    format: "json"
+    fields:
+      - { label: "Nom de l'entreprise (FR)", name: "entreprise", widget: "string" }
+      - { label: "Nom de l'entreprise (AR)", name: "entrepriseAr", widget: "string" }
+      - { label: "Téléphone affiché", name: "telephone", widget: "string", hint: "Ex. +212 6 00 00 00 00" }
+      - { label: "Numéro WhatsApp", name: "whatsapp", widget: "string", hint: "Format international sans + ni espaces, ex. 212600000000" }
+      - { label: "E-mail", name: "email", widget: "string" }
+      - { label: "Lien Instagram", name: "instagram", widget: "string" }
+      - { label: "Lien Facebook", name: "facebook", widget: "string" }
+      - { label: "Zone d'intervention (FR)", name: "zone", widget: "string" }
+      - { label: "Zone d'intervention (AR)", name: "zoneAr", widget: "string" }
+
+  - name: "tarifs"
+    label: "Tarifs"
+    file: "data/tarifs.json"
+    format: "json"
+    fields:
+      - label: "Tarifs français"
+        name: "fr"
+        widget: "list"
+        summary: "{{fields.nom}}"
+        fields: &categorie
+          - { label: "Nom de la catégorie", name: "nom", widget: "string" }
+          - { label: "Description", name: "description", widget: "string" }
+          - { label: "Prix affiché (ex. À partir de 300)", name: "prix", widget: "string" }
+          - { label: "Unité (ex. DH, DH / m²)", name: "unite", widget: "string" }
+          - { label: "Mettre en avant (le plus demandé)", name: "vedette", widget: "boolean", default: false }
+          - label: "Lignes de prix"
+            name: "lignes"
+            widget: "list"
+            summary: "{{fields.label}} : {{fields.prix}}"
+            fields:
+              - { label: "Service", name: "label", widget: "string" }
+              - { label: "Prix", name: "prix", widget: "string" }
+      - label: "Tarifs arabes"
+        name: "ar"
+        widget: "list"
+        summary: "{{fields.nom}}"
+        fields: *categorie
+
+  - name: "avis"
+    label: "Avis clients"
+    file: "data/avis.json"
+    format: "json"
+    fields:
+      - label: "Avis français"
+        name: "fr"
+        widget: "list"
+        summary: "{{fields.nom}} — {{fields.note}}/5"
+        fields: &avis
+          - { label: "Texte de l'avis", name: "texte", widget: "text" }
+          - { label: "Nom (ex. Sara B.)", name: "nom", widget: "string" }
+          - { label: "Ville ou mention", name: "ville", widget: "string" }
+          - { label: "Note sur 5", name: "note", widget: "number", value_type: "int", min: 1, max: 5, default: 5 }
+      - label: "Avis arabes"
+        name: "ar"
+        widget: "list"
+        summary: "{{fields.nom}} — {{fields.note}}/5"
+        fields: *avis
+
+  - name: "photos"
+    label: "Photos du site"
+    file: "data/photos.json"
+    format: "json"
+    fields:
+      - { label: "Logo", name: "logo", widget: "image", hint: "Image du logo (PNG avec fond transparent de préférence)" }
+      - { label: "Photo d'accueil", name: "hero", widget: "image" }
+      - { label: "Photo canapé (service)", name: "canape", widget: "image" }
+      - { label: "Photo tapis (service)", name: "tapis", widget: "image" }
+      - { label: "Photo moquette (service)", name: "moquette", widget: "image" }
+      - { label: "Photo matelas (service)", name: "matelas", widget: "image" }
+      - { label: "Photo fauteuil (service)", name: "fauteuil", widget: "image" }
+      - label: "Avant nettoyage"
+        name: "avant"
+        widget: "object"
+        fields:
+          - { label: "Canapé", name: "canape", widget: "image" }
+          - { label: "Tapis", name: "tapis", widget: "image" }
+          - { label: "Matelas", name: "matelas", widget: "image" }
+          - { label: "Fauteuil", name: "fauteuil", widget: "image" }
+      - label: "Après nettoyage"
+        name: "apres"
+        widget: "object"
+        fields:
+          - { label: "Canapé", name: "canape", widget: "image" }
+          - { label: "Tapis", name: "tapis", widget: "image" }
+          - { label: "Matelas", name: "matelas", widget: "image" }
+          - { label: "Fauteuil", name: "fauteuil", widget: "image" }

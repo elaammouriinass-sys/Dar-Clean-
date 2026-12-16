@@ -1,0 +1,21 @@
+{
+  "logo": "images/logo.png",
+  "hero": "images/hero.jpg",
+  "canape": "images/canape.jpg",
+  "tapis": "images/tapis.jpg",
+  "moquette": "images/moquette.jpg",
+  "matelas": "images/matelas.jpg",
+  "fauteuil": "images/fauteuil.jpg",
+  "avant": {
+    "canape": "images/avant-canape.png",
+    "tapis": "images/avant-tapis.png",
+    "matelas": "images/avant-matelas.png",
+    "fauteuil": "images/avant-fauteuil.png"
+  },
+  "apres": {
+    "canape": "images/apres-canape.png",
+    "tapis": "images/apres-tapis.png",
+    "matelas": "images/apres-matelas.png",
+    "fauteuil": "images/apres-fauteuil.png"
+  }
+}

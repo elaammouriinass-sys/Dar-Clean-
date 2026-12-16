@@ -1,0 +1,164 @@
+{
+  "fr": [
+    {
+      "nom": "Canapé & salon",
+      "description": "Nettoyage en profondeur par injection-extraction",
+      "prix": "À partir de 300",
+      "unite": "DH",
+      "vedette": false,
+      "lignes": [
+        {
+          "label": "Canapé 2 places",
+          "prix": "300 DH"
+        },
+        {
+          "label": "Canapé 3 places",
+          "prix": "400 DH"
+        },
+        {
+          "label": "Canapé 4 places et plus",
+          "prix": "500 DH"
+        },
+        {
+          "label": "Canapé d'angle",
+          "prix": "600 DH"
+        },
+        {
+          "label": "Fauteuil",
+          "prix": "120 DH"
+        }
+      ]
+    },
+    {
+      "nom": "Tapis & moquette",
+      "description": "Injection-extraction, traitement des taches",
+      "prix": "À partir de 40",
+      "unite": "DH / m²",
+      "vedette": true,
+      "lignes": [
+        {
+          "label": "Tapis (moins de 4 m²)",
+          "prix": "150 DH"
+        },
+        {
+          "label": "Tapis (4 à 8 m²)",
+          "prix": "250 DH"
+        },
+        {
+          "label": "Moquette (le m²)",
+          "prix": "40 DH"
+        },
+        {
+          "label": "Tapis berbère / laine",
+          "prix": "sur devis"
+        }
+      ]
+    },
+    {
+      "nom": "Matelas & chaises",
+      "description": "Assainissement et hygiène du sommeil",
+      "prix": "À partir de 150",
+      "unite": "DH",
+      "vedette": false,
+      "lignes": [
+        {
+          "label": "Matelas 1 place",
+          "prix": "200 DH"
+        },
+        {
+          "label": "Matelas 2 places",
+          "prix": "300 DH"
+        },
+        {
+          "label": "Chaise",
+          "prix": "50 DH"
+        },
+        {
+          "label": "Lot de 4 chaises",
+          "prix": "180 DH"
+        }
+      ]
+    }
+  ],
+  "ar": [
+    {
+      "nom": "الأرائك والصالون",
+      "description": "تنظيف عميق بالحقن والاستخراج",
+      "prix": "ابتداءً من 300",
+      "unite": "DH",
+      "vedette": false,
+      "lignes": [
+        {
+          "label": "أريكة مقعدان",
+          "prix": "300 DH"
+        },
+        {
+          "label": "أريكة 3 مقاعد",
+          "prix": "400 DH"
+        },
+        {
+          "label": "أريكة 4 مقاعد فأكثر",
+          "prix": "500 DH"
+        },
+        {
+          "label": "أريكة زاوية",
+          "prix": "600 DH"
+        },
+        {
+          "label": "مقعد",
+          "prix": "120 DH"
+        }
+      ]
+    },
+    {
+      "nom": "السجاد والموكيت",
+      "description": "حقن-استخراج ومعالجة البقع",
+      "prix": "ابتداءً من 40",
+      "unite": "DH / م²",
+      "vedette": true,
+      "lignes": [
+        {
+          "label": "سجادة (أقل من 4 م²)",
+          "prix": "150 DH"
+        },
+        {
+          "label": "سجادة (من 4 إلى 8 م²)",
+          "prix": "250 DH"
+        },
+        {
+          "label": "موكيت (للمتر المربع)",
+          "prix": "40 DH"
+        },
+        {
+          "label": "سجاد أمازيغي / صوف",
+          "prix": "حسب العرض"
+        }
+      ]
+    },
+    {
+      "nom": "المراتب والكراسي",
+      "description": "تعقيم وتنظيف لنوم أصح",
+      "prix": "ابتداءً من 150",
+      "unite": "DH",
+      "vedette": false,
+      "lignes": [
+        {
+          "label": "مرتبة فردية",
+          "prix": "200 DH"
+        },
+        {
+          "label": "مرتبة مزدوجة",
+          "prix": "300 DH"
+        },
+        {
+          "label": "كرسي",
+          "prix": "50 DH"
+        },
+        {
+          "label": "مجموعة من 4 كراسي",
+          "prix": "180 DH"
+        }
+      ]
+    }
+  ]
+}
