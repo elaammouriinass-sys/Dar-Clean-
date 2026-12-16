@@ -829,3 +829,6 @@ body { color: #142a46; background: #fff; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1 !important; transform: none !important; }
 }
+
+.admin-link { color: var(--accent-lime); font-weight: 750; }
+.admin-link:hover { color: #e4ffab; text-decoration: underline; text-underline-offset: 4px; }
