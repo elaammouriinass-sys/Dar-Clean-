@@ -2,10 +2,10 @@
   "logo": "images/logo.png",
   "hero": "images/hero.jpg",
   "canape": "images/canape.jpg",
-  "tapis": "images/tapis.jpg",
+  "tapis": "images/apres-tapis.png",
   "moquette": "images/moquette.jpg",
-  "matelas": "images/matelas.jpg",
-  "fauteuil": "images/fauteuil.jpg",
+  "matelas": "images/apres-matelas.png",
+  "fauteuil": "images/apres-fauteuil.png",
   "avant": {
     "canape": "images/avant-canape.png",
     "tapis": "images/avant-tapis.png",
