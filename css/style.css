@@ -865,3 +865,23 @@ body { color: #142a46; background: #fff; }
   .about-grid { grid-template-columns: 1fr; gap: 25px; }
   .about-image { aspect-ratio: 1.65; }
 }
+
+/* Détails des prestations */
+.mission-details { margin: 18px 0; color: #415773; }
+.mission-details summary { cursor: pointer; color: #17365e; font-weight: 700; }
+.mission-details p { margin: 8px 0; }
+.service-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: auto; }
+.service-actions .service-link { margin-top: 0; }
+.service-details-btn { border: 1px solid #cbdcf1; border-radius: 999px; background: #f3f7fd; color: #17365e; font: inherit; font-size: .88rem; font-weight: 700; padding: 8px 14px; cursor: pointer; }
+.service-details-btn:hover { background: #e4efff; border-color: #8db4ef; }
+.service-dialog { padding: 0; border: 0; border-radius: 24px; width: min(560px, calc(100% - 28px)); max-height: min(90vh, 850px); color: #142a46; box-shadow: var(--shadow-lg); }
+.service-dialog::backdrop { background: rgba(3, 16, 36, .72); backdrop-filter: blur(4px); }
+.service-dialog-close { position: absolute; top: 12px; inset-inline-end: 12px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #fff; color: #071a35; font: 28px/1 system-ui; cursor: pointer; box-shadow: var(--shadow-sm); }
+.service-dialog-image { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; background: #e5eef9; }
+.service-dialog-content { padding: clamp(20px, 4vw, 34px); }
+.service-dialog-content h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); }
+.service-dialog-content ul { padding-inline-start: 22px; margin-bottom: 24px; }
+@media (max-width: 700px) {
+  .service-actions { gap: 9px; }
+  .service-dialog-image { aspect-ratio: 2.4 / 1; }
+}
