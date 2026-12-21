@@ -832,3 +832,20 @@ body { color: #142a46; background: #fff; }
 
 .admin-link { color: var(--accent-lime); font-weight: 750; }
 .admin-link:hover { color: #e4ffab; text-decoration: underline; text-underline-offset: 4px; }
+
+/* DarClean wordmark */
+.logo, .logo:hover {
+  display: inline-flex; align-items: center; flex-shrink: 0;
+  padding: 6px 11px; border-radius: 16px; background: #fff;
+  box-shadow: 0 6px 22px rgba(7, 26, 53, .16);
+}
+.logo-img, .site-header.scrolled .logo-img, .site-footer .logo-img {
+  width: 174px; height: auto; max-width: none; border-radius: 0;
+  box-shadow: none; filter: none; object-fit: contain;
+}
+.logo:hover .logo-img { transform: none; }
+.site-footer .logo-img { width: 196px; }
+@media (max-width: 720px) {
+  .logo, .logo:hover { padding: 5px 8px; border-radius: 13px; }
+  .logo-img, .site-header.scrolled .logo-img { width: 142px; height: auto; }
+}
