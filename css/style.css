@@ -885,3 +885,14 @@ body { color: #142a46; background: #fff; }
   .service-actions { gap: 9px; }
   .service-dialog-image { aspect-ratio: 2.4 / 1; }
 }
+
+.hero-promise {
+  display: inline-flex; align-items: center; gap: 9px;
+  margin: -18px 0 26px; padding: 8px 14px; border-radius: 999px;
+  background: rgba(196, 240, 90, .14); border: 1px solid rgba(196, 240, 90, .45);
+  color: #e2ffa3; font-weight: 700; font-size: .95rem;
+}
+.hero-promise span { color: #c4f05a; }
+@media (max-width: 700px) {
+  .hero-promise { margin: 0 0 20px; border-radius: 14px; font-size: .88rem; }
+}
