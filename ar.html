@@ -102,6 +102,22 @@
       </a>
     </section>
 
+    <section class="about-section" id="a-propos" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="about-image">
+          <img src="images/canape.jpg" data-photo="canape" alt="أريكة قماشية تعتني بها دار كلين" loading="lazy" width="640" height="480">
+          <span class="about-image-label">دار كلين · في المنزل</span>
+        </div>
+        <div class="about-copy">
+          <p class="eyebrow">من نحن؟</p>
+          <h2 id="about-title">نعتني بأقمشتكم مباشرة في منزلكم</h2>
+          <p>تختص دار كلين بتنظيف الأرائك والمقاعد والسجاد والموكيت في المنزل. نكيّف طريقة الحقن والاستخراج مع كل نوع من الأقمشة دون نقل الأثاث.</p>
+          <ul class="about-points"><li>خدمة في المنزل</li><li>تنظيف عميق</li><li>عرض سعر مجاني</li></ul>
+          <a class="about-link" href="#processus">اكتشفوا طريقتنا <span aria-hidden="true">←</span></a>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== SERVICES ===== -->
     <section class="section" id="services">
       <div class="container">
@@ -119,7 +135,7 @@
             <div class="service-body">
               <h3>تنظيف الأريكة</h3>
               <p>أقمشة أو مخمل أو ميكروفيبر أو جلد: نزيل البقع والغبار المتغلغل والروائح مع الحفاظ على الألياف.</p>
-              <a href="#reservation" class="service-link">احجز هذه الخدمة ←</a>
+              <a href="#reservation" class="service-link" data-service="canape">احجز هذه الخدمة ←</a>
             </div>
           </article>
 
@@ -130,7 +146,7 @@
             <div class="service-body">
               <h3>تنظيف السجاد</h3>
               <p>سجاد أمازيغي أو فارسي أو عصري: تنظيف عميق يناسب المادة والنقوش دون تبهيت الألوان.</p>
-              <a href="#reservation" class="service-link">احجز هذه الخدمة ←</a>
+              <a href="#reservation" class="service-link" data-service="tapis">احجز هذه الخدمة ←</a>
             </div>
           </article>
 
@@ -141,7 +157,7 @@
             <div class="service-body">
               <h3>تنظيف الموكيت</h3>
               <p>موكيت على الأرض أو الحائط: نجدد الغرف كاملة ونزيل آثار الاستعمال اليومي.</p>
-              <a href="#reservation" class="service-link">احجز هذه الخدمة ←</a>
+              <a href="#reservation" class="service-link" data-service="moquette">احجز هذه الخدمة ←</a>
             </div>
           </article>
 
@@ -154,7 +170,7 @@
             <div class="service-body">
               <h3>تنظيف المقاعد والكراسي</h3>
               <p>مقاعد وكراسي الطعام والمكتب: تنظيف دقيق للمقاعد والمساند والظهور.</p>
-              <a href="#reservation" class="service-link">احجز هذه الخدمة ←</a>
+              <a href="#reservation" class="service-link" data-service="fauteuil">احجز هذه الخدمة ←</a>
             </div>
           </article>
 
@@ -407,11 +423,11 @@
               <label for="type">نوع التنظيف <span class="req">*</span></label>
               <select id="type" name="type" required>
                 <option value="">اختاروا الخدمة</option>
-                <option>تنظيف الأريكة</option>
-                <option>تنظيف السجاد</option>
-                <option>تنظيف الموكيت</option>
+                <option data-service="canape">تنظيف الأريكة</option>
+                <option data-service="tapis">تنظيف السجاد</option>
+                <option data-service="moquette">تنظيف الموكيت</option>
                 <option>تنظيف المراتب</option>
-                <option>تنظيف المقاعد والكراسي</option>
+                <option data-service="fauteuil">تنظيف المقاعد والكراسي</option>
                 <option>التنظيف العميق بالحقن والاستخراج</option>
                 <option>عدة خدمات</option>
               </select>

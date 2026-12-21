@@ -579,4 +579,19 @@ document.addEventListener("DOMContentLoaded", async () => {
   initAvantApres();
   initPhotos();
   initFormulaire();
+  initChoixService();
 });
+
+function initChoixService() {
+  const select = $("#type");
+  if (!select) return;
+  $$(".service-link[data-service]").forEach(lien => {
+    lien.addEventListener("click", () => {
+      const option = Array.from(select.options).find(item => item.dataset.service === lien.dataset.service);
+      if (!option) return;
+      select.value = option.value;
+      select.dispatchEvent(new Event("input", { bubbles: true }));
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+  });
+}

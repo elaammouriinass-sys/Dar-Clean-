@@ -849,3 +849,19 @@ body { color: #142a46; background: #fff; }
   .logo, .logo:hover { padding: 5px 8px; border-radius: 13px; }
   .logo-img, .site-header.scrolled .logo-img { width: 142px; height: auto; }
 }
+
+/* Présentation DarClean */
+.about-section { padding: clamp(52px, 7vw, 100px) 0; background: #f3f7fd; }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(28px, 6vw, 88px); }
+.about-image { position: relative; overflow: hidden; border-radius: 26px; background: #dce8f8; box-shadow: var(--shadow); aspect-ratio: 4 / 3; }
+.about-image img { width: 100%; height: 100%; object-fit: cover; }
+.about-image-label { position: absolute; inset-inline-start: 18px; bottom: 18px; padding: 8px 14px; border-radius: 999px; background: rgba(7,26,53,.85); color: #fff; font-size: .85rem; font-weight: 650; }
+.about-copy h2 { font-size: clamp(2rem, 3.5vw, 3.1rem); }
+.about-copy > p:not(.eyebrow) { color: #415773; font-size: 1.06rem; max-width: 62ch; }
+.about-points { display: flex; flex-wrap: wrap; gap: 9px; padding: 0; list-style: none; margin: 22px 0; }
+.about-points li { background: #fff; border: 1px solid #dce7f5; color: #17365e; border-radius: 999px; padding: 7px 12px; font-size: .88rem; font-weight: 600; }
+.about-link { display: inline-flex; gap: 9px; align-items: center; color: #2058bc; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 760px) {
+  .about-grid { grid-template-columns: 1fr; gap: 25px; }
+  .about-image { aspect-ratio: 1.65; }
+}

@@ -104,6 +104,22 @@
       </a>
     </section>
 
+    <section class="about-section" id="a-propos" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="about-image">
+          <img src="images/canape.jpg" data-photo="canape" alt="Canapé en tissu pris en charge par DarClean" loading="lazy" width="640" height="480">
+          <span class="about-image-label">DarClean · À domicile</span>
+        </div>
+        <div class="about-copy">
+          <p class="eyebrow">Qui sommes-nous ?</p>
+          <h2 id="about-title">Le soin de vos textiles, directement chez vous</h2>
+          <p>DarClean se consacre au nettoyage des canapés, fauteuils, tapis et moquettes à domicile. Nous adaptons la méthode d’injection-extraction à chaque textile, sans déplacer vos meubles.</p>
+          <ul class="about-points"><li>Intervention à domicile</li><li>Nettoyage en profondeur</li><li>Devis gratuit</li></ul>
+          <a class="about-link" href="#processus">Découvrir notre méthode <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== SERVICES ===== -->
     <section class="section" id="services">
       <div class="container">
@@ -121,7 +137,7 @@
             <div class="service-body">
               <h3>Nettoyage canapé</h3>
               <p>Tissu, velours, microfibre ou cuir&nbsp;: nous éliminons les taches, la poussière incrustée et les odeurs, tout en préservant les fibres.</p>
-              <a href="#reservation" class="service-link">Réserver ce service →</a>
+              <a href="#reservation" class="service-link" data-service="canape">Réserver ce service →</a>
             </div>
           </article>
 
@@ -132,7 +148,7 @@
             <div class="service-body">
               <h3>Nettoyage tapis</h3>
               <p>Tapis berbères, persans ou modernes&nbsp;: nettoyage en profondeur adapté à la matière et au motif, sans décoloration.</p>
-              <a href="#reservation" class="service-link">Réserver ce service →</a>
+              <a href="#reservation" class="service-link" data-service="tapis">Réserver ce service →</a>
             </div>
           </article>
 
@@ -143,7 +159,7 @@
             <div class="service-body">
               <h3>Nettoyage moquette</h3>
               <p>Moquettes murales ou au sol&nbsp;: nous rafraîchissons les pièces entières et supprimons les traces du quotidien.</p>
-              <a href="#reservation" class="service-link">Réserver ce service →</a>
+              <a href="#reservation" class="service-link" data-service="moquette">Réserver ce service →</a>
             </div>
           </article>
 
@@ -156,7 +172,7 @@
             <div class="service-body">
               <h3>Nettoyage fauteuils et chaises</h3>
               <p>Fauteuils, chaises de salle à manger et de bureau&nbsp;: nettoyage ciblé des assises, accoudoirs et dossiers.</p>
-              <a href="#reservation" class="service-link">Réserver ce service →</a>
+              <a href="#reservation" class="service-link" data-service="fauteuil">Réserver ce service →</a>
             </div>
           </article>
 
@@ -407,11 +423,11 @@
               <label for="type">Type de nettoyage <span class="req">*</span></label>
               <select id="type" name="type" required>
                 <option value="">Choisissez un service</option>
-                <option>Nettoyage canapé</option>
-                <option>Nettoyage tapis</option>
-                <option>Nettoyage moquette</option>
+                <option data-service="canape">Nettoyage canapé</option>
+                <option data-service="tapis">Nettoyage tapis</option>
+                <option data-service="moquette">Nettoyage moquette</option>
                 <option>Nettoyage matelas</option>
-                <option>Nettoyage fauteuils et chaises</option>
+                <option data-service="fauteuil">Nettoyage fauteuils et chaises</option>
                 <option>Injection-extraction en profondeur</option>
                 <option>Plusieurs services</option>
               </select>
