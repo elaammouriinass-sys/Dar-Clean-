@@ -439,11 +439,11 @@ function construireMessage(data) {
     `Nom : ${data.nom}`,
     `Téléphone : ${data.telephone}`,
     `Ville : ${data.ville}`,
-    `Adresse : ${data.adresse}`,
+    data.adresse ? `Adresse : ${data.adresse}` : null,
     `Service : ${data.type}`,
     data.places ? `Canapé : ${data.places}` : null,
     data.surface ? `Surface : ${data.surface}` : null,
-    `Date souhaitée : ${data.date}`,
+    data.date ? `Date souhaitée : ${data.date}` : null,
     data.photosCount ? `Photos jointes au formulaire : ${data.photosCount}` : null,
     data.message ? `Message : ${data.message}` : null
   ];
