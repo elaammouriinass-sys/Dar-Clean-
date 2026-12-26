@@ -220,7 +220,7 @@ function rendreTarifs() {
   if (!grille) return;
   grille.innerHTML = (LANG === "ar" ? CONFIG.tarifsAr : CONFIG.tarifs).map((t, i) => `
     <article class="price-card reveal ${t.vedette ? "featured" : ""}" style="transition-delay:${i * 0.1}s">
-      ${t.vedette ? '<span class="price-tag">${TXT.plus}</span>' : ""}
+      ${t.vedette ? `<span class="price-tag">${TXT.plus}</span>` : ""}
       <h3>${echapperHtml(t.nom)}</h3>
       <p class="price-desc">${echapperHtml(t.description)}</p>
       <div class="price-value">${echapperHtml(t.prix)} <small>${echapperHtml(t.unite)}</small></div>
