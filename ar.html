@@ -73,29 +73,23 @@
   <main id="contenu">
 
     <!-- ===== HERO ===== -->
-    <section class="hero" id="accueil">
-      <div class="hero-bg" aria-hidden="true">
-        <img src="images/hero.jpg" data-photo="hero" alt="" onerror="this.classList.add('img-missing')" fetchpriority="high">
-      </div>
-      <div class="hero-overlay" aria-hidden="true"></div>
-
-      <div class="container hero-content">
-        <p class="eyebrow reveal">تنظيف احترافي في المنزل</p>
-        <h1 class="reveal">أعيدوا الحياة إلى أقمشتكم!</h1>
-        <p class="hero-sub reveal">تنظيف احترافي عميق في منزلكم. إزالة البقع والغبار والروائح الكريهة.</p>
-
-        <div class="hero-cta reveal">
-          <a href="#reservation" class="btn btn-primary btn-lg">احجز الآن</a>
-          <a href="#devis" class="btn btn-outline btn-lg">اطلب عرض سعر مجاني</a>
+    <section class="hero hero-showcase" id="accueil" aria-labelledby="hero-title">
+      <div class="container hero-layout">
+        <div class="hero-content hero-copy">
+          <p class="eyebrow">Nettoyage professionnel à domicile</p>
+          <h1 id="hero-title">Redonnez une nouvelle vie à vos textiles&nbsp;!</h1>
+          <p class="hero-sub">Nettoyage professionnel à domicile, sans déplacer vos meubles.</p>
+          <p class="hero-promise"><span aria-hidden="true">✦</span> La qualité de service à l’allemande, aux prix marocains.</p>
+          <div class="hero-cta">
+            <a href="#reservation" class="btn btn-primary btn-lg">Réserver maintenant</a>
+            <a href="#devis" class="btn btn-outline btn-lg">Demander un devis gratuit</a>
+          </div>
         </div>
-
-        
-        
+        <figure class="hero-visual">
+          <img src="images/hero.jpg" data-photo="hero" alt="Nettoyage des textiles à domicile" fetchpriority="high" width="960" height="720">
+          <figcaption><span aria-hidden="true">✦</span> Injection-extraction</figcaption>
+        </figure>
       </div>
-
-      <a href="#services" class="scroll-hint" aria-label="اكتشفوا خدماتنا">
-        <span></span>
-      </a>
     </section>
 
     
@@ -436,5 +430,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/main.js"></script>
+  <script defer src="js/hero-motion.js"></script>
 </body>
 </html>
