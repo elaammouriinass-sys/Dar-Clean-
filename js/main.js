@@ -1,10 +1,10 @@
 /* =========================================================
-   Éclat Nettoyage — script principal
+   DarClean — script principal
    Modifiez les informations ci-dessous pour adapter le site.
    ========================================================= */
 
 const CONFIG = {
-  entreprise: "Éclat Nettoyage",
+  entreprise: "DarClean",
   // Numéro au format international, sans espaces ni "+" pour WhatsApp (ex. 212600000000)
   whatsappNumero: "212600000000",
   telephoneAffiche: "+212 6 00 00 00 00",
@@ -86,7 +86,7 @@ const CONFIG = {
   ],
 
   // Version arabe (page ar.html)
-  entrepriseAr: "إكلات للتنظيف",
+  entrepriseAr: "دار كلين | DarClean",
   zoneAr: "المدينة والضواحي",
   tarifsAr: [
     {
@@ -439,11 +439,11 @@ function construireMessage(data) {
     `Nom : ${data.nom}`,
     `Téléphone : ${data.telephone}`,
     `Ville : ${data.ville}`,
-    `Adresse : ${data.adresse}`,
+    data.adresse ? `Adresse : ${data.adresse}` : null,
     `Service : ${data.type}`,
     data.places ? `Canapé : ${data.places}` : null,
     data.surface ? `Surface : ${data.surface}` : null,
-    `Date souhaitée : ${data.date}`,
+    data.date ? `Date souhaitée : ${data.date}` : null,
     data.photosCount ? `Photos jointes au formulaire : ${data.photosCount}` : null,
     data.message ? `Message : ${data.message}` : null
   ];
@@ -579,4 +579,69 @@ document.addEventListener("DOMContentLoaded", async () => {
   initAvantApres();
   initPhotos();
   initFormulaire();
+  initChoixService();
+  initDetailsServices();
 });
+
+function initChoixService() {
+  const select = $("#type");
+  if (!select) return;
+  $$(".service-link[data-service]").forEach(lien => {
+    lien.addEventListener("click", () => {
+      const option = Array.from(select.options).find(item => item.dataset.service === lien.dataset.service);
+      if (!option) return;
+      select.value = option.value;
+      select.dispatchEvent(new Event("input", { bubbles: true }));
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+  });
+}
+
+function initDetailsServices() {
+  const dialogue = $("#service-dialog");
+  if (!dialogue || typeof dialogue.showModal !== "function") return;
+  const details = {
+    fr: {
+      canape: ["Nettoyage canapé", "Nous nettoyons les assises, dossiers et accoudoirs avec une méthode adaptée au tissu.", ["Nombre de places et forme du canapé", "Type de tissu et taches visibles", "Une photo du canapé entier"]],
+      tapis: ["Nettoyage tapis", "Le nettoyage tient compte des fibres, des couleurs et des dimensions du tapis.", ["Longueur et largeur", "Matière du tapis si vous la connaissez", "Photos des zones à traiter"]],
+      moquette: ["Nettoyage moquette", "Nous adaptons le nettoyage à la surface et à l’état de la moquette.", ["Surface approximative en m²", "Nombre de pièces concernées", "Zones particulièrement sales"]],
+      fauteuil: ["Nettoyage fauteuils et chaises", "Nous prenons soin des assises et des dossiers en tenant compte du revêtement.", ["Nombre de fauteuils ou de chaises", "Type de revêtement", "Photos des sièges et des taches"]]
+    },
+    ar: {
+      canape: ["تنظيف الأريكة", "ننظف المقاعد والظهر والمساند بطريقة تناسب نوع القماش.", ["عدد المقاعد وشكل الأريكة", "نوع القماش والبقع الظاهرة", "صورة كاملة للأريكة"]],
+      tapis: ["تنظيف السجاد", "نراعي الألياف والألوان وأبعاد السجاد أثناء التنظيف.", ["الطول والعرض", "نوع السجاد إن كنتم تعرفونه", "صور المناطق التي تحتاج للتنظيف"]],
+      moquette: ["تنظيف الموكيت", "نكيّف التنظيف حسب مساحة الموكيت وحالته.", ["المساحة التقريبية بالمتر المربع", "عدد الغرف", "المناطق الأكثر اتساخاً"]],
+      fauteuil: ["تنظيف المقاعد والكراسي", "نعتني بالمقاعد وظهورها مع مراعاة نوع الغطاء.", ["عدد الكراسي أو المقاعد", "نوع القماش", "صور المقاعد والبقع"]]
+    }
+  };
+  let service = "";
+  $$(".service-details-btn").forEach(bouton => bouton.addEventListener("click", () => {
+    service = bouton.dataset.detail;
+    const contenu = details[LANG][service];
+    if (!contenu) return;
+    const photo = bouton.closest(".service-card")?.querySelector("img");
+    const image = $("#service-dialog-image");
+    image.src = photo?.currentSrc || photo?.src || "";
+    image.alt = photo?.alt || "";
+    $("#service-dialog-title").textContent = contenu[0];
+    $("#service-dialog-description").textContent = contenu[1];
+    $("#service-dialog-list").replaceChildren(...contenu[2].map(texte => {
+      const item = document.createElement("li");
+      item.textContent = texte;
+      return item;
+    }));
+    dialogue.showModal();
+  }));
+  $(".service-dialog-close", dialogue).addEventListener("click", () => dialogue.close());
+  dialogue.addEventListener("click", e => { if (e.target === dialogue) dialogue.close(); });
+  $("#service-dialog-quote").addEventListener("click", () => {
+    const select = $("#type");
+    const option = Array.from(select.options).find(item => item.dataset.service === service);
+    if (option) {
+      select.value = option.value;
+      select.dispatchEvent(new Event("input", { bubbles: true }));
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    dialogue.close();
+  });
+}
