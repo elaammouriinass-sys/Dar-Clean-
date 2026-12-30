@@ -11,7 +11,7 @@ const CONFIG = {
   emailContact: "darclean@gmail.com",
   instagramUrl: "https://www.instagram.com/votre-compte",
   facebookUrl: "https://www.facebook.com/votre-page",
-  zone: "Casablanca, Maroc · Code postal : Casa",
+  zone: "Casablanca, Maroc · Code postal : 20000",
 
   // Endpoint de réception du formulaire (ex. Formspree, Getform, votre API).
   // Laissez vide "" pour ouvrir WhatsApp avec le récapitulatif pré-rempli.
@@ -87,7 +87,7 @@ const CONFIG = {
 
   // Version arabe (page ar.html)
   entrepriseAr: "إكلات للتنظيف",
-  zoneAr: "الدار البيضاء، المغرب · الرمز البريدي: Casa",
+  zoneAr: "الدار البيضاء، المغرب · الرمز البريدي: 20000",
   tarifsAr: [
     {
       nom: "الأرائك والصالون",
