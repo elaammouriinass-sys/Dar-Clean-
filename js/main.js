@@ -8,10 +8,10 @@ const CONFIG = {
   // Numéro au format international, sans espaces ni "+" pour WhatsApp (ex. 4915566400945)
   whatsappNumero: "4915566400945",
   telephoneAffiche: "+49 15566400945",
-  emailContact: "contact@votre-domaine.com",
+  emailContact: "darclean@gmail.com",
   instagramUrl: "https://www.instagram.com/votre-compte",
   facebookUrl: "https://www.facebook.com/votre-page",
-  zone: "Votre ville et environs",
+  zone: "Casablanca, Maroc · Code postal : Casa",
 
   // Endpoint de réception du formulaire (ex. Formspree, Getform, votre API).
   // Laissez vide "" pour ouvrir WhatsApp avec le récapitulatif pré-rempli.
@@ -87,7 +87,7 @@ const CONFIG = {
 
   // Version arabe (page ar.html)
   entrepriseAr: "إكلات للتنظيف",
-  zoneAr: "المدينة والضواحي",
+  zoneAr: "الدار البيضاء، المغرب · الرمز البريدي: Casa",
   tarifsAr: [
     {
       nom: "الأرائك والصالون",
