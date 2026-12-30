@@ -655,6 +655,12 @@ html[dir="rtl"] .section-head, html[dir="rtl"] .section-head h2 { text-align: ce
   html[dir="rtl"] .main-nav.open { transform: translateX(0); }
 }
 
+/* ---------- Case de consentement ---------- */
+.consent-check {
+  display: flex; align-items: flex-start; gap: 10px; margin: 6px 0 18px; font-size: .9rem; color: var(--gris-600); cursor: pointer;
+}
+.consent-check input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--turquoise); flex-shrink: 0; }
+
 /* ---------- Logo (image) ---------- */
 .logo-img {
   height: 100px; width: auto; border-radius: 14px; filter: contrast(1.08) saturate(1.1);

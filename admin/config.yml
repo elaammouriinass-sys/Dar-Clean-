@@ -25,6 +25,7 @@ collections:
       - { label: "Lien Facebook", name: "facebook", widget: "string" }
       - { label: "Zone d'intervention (FR)", name: "zone", widget: "string" }
       - { label: "Zone d'intervention (AR)", name: "zoneAr", widget: "string" }
+      - { label: "Adresse du script Google (base clients)", name: "formEndpoint", widget: "string", hint: "URL se terminant par /exec, fournie par GUIDE-CLIENTS.md" }
 
   - name: "tarifs"
     label: "Tarifs"

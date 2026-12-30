@@ -169,6 +169,7 @@ const TXT = {
     eAdresse: "Indiquez votre adresse.",
     eType: "Choisissez un type de nettoyage.",
     eDate: "Choisissez une date à partir d'aujourd'hui.",
+    consent: "Merci de cocher la case d'acceptation avant d'envoyer votre demande.",
     menuOuvrir: "Ouvrir le menu",
     menuFermer: "Fermer le menu",
     waMsg: (nom) => `Bonjour ${nom}, je souhaite un devis de nettoyage à domicile.`,
@@ -188,6 +189,7 @@ const TXT = {
     eAdresse: "أدخلوا العنوان.",
     eType: "اختاروا نوع التنظيف.",
     eDate: "اختاروا تاريخاً ابتداءً من اليوم.",
+    consent: "يرجى الموافقة على حفظ معلوماتكم قبل إرسال الطلب.",
     menuOuvrir: "فتح القائمة",
     menuFermer: "إغلاق القائمة",
     waMsg: (nom) => `مرحباً ${nom}، أرغب في الحصول على عرض سعر لتنظيف المنزل.`,
@@ -478,6 +480,13 @@ function initFormulaire() {
       return;
     }
 
+    const consent = $("#consent");
+    if (consent && !consent.checked) {
+      afficherToast(TXT.consent, "error");
+      consent.focus();
+      return;
+    }
+
     const formData = new FormData(form);
     const data = Object.fromEntries(["nom", "telephone", "ville", "adresse", "type", "places", "surface", "date", "message"]
       .map(k => [k, (formData.get(k) || "").toString().trim()]));
@@ -491,10 +500,12 @@ function initFormulaire() {
       if (CONFIG.formEndpoint) {
         const envoi = new FormData();
         Object.entries(data).forEach(([k, v]) => envoi.append(k, v));
+        envoi.append("langue", LANG);
         envoi.append("_sujet", `Nouvelle demande – ${CONFIG.entreprise}`);
         fichiersSelectionnes.forEach(f => envoi.append("photos", f, f.name));
-        const rep = await fetch(CONFIG.formEndpoint, { method: "POST", body: envoi, headers: { Accept: "application/json" } });
-        if (!rep.ok) throw new Error("Réponse serveur invalide");
+        // mode "no-cors" : Google Apps Script ne permet pas de lire la réponse ;
+        // une erreur réseau sera quand même signalée par le bloc catch.
+        await fetch(CONFIG.formEndpoint, { method: "POST", body: envoi, mode: "no-cors" });
       } else {
         // Sans serveur : on ouvre WhatsApp avec le récapitulatif pré-rempli
         const url = `https://wa.me/${CONFIG.whatsappNumero}?text=${encodeURIComponent(construireMessage(data))}`;
@@ -544,6 +555,7 @@ async function chargerDonnees() {
     CONFIG.facebookUrl = site.facebook || CONFIG.facebookUrl;
     CONFIG.zone = site.zone || CONFIG.zone;
     CONFIG.zoneAr = site.zoneAr || CONFIG.zoneAr;
+    CONFIG.formEndpoint = site.formEndpoint || CONFIG.formEndpoint;
   }
   if (tarifs) {
     if (Array.isArray(tarifs.fr)) CONFIG.tarifs = tarifs.fr;
