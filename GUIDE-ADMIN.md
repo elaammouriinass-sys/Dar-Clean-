@@ -38,4 +38,4 @@ Les photos sont dans le dossier `images/`.
 
 ## Numéro WhatsApp
 
-Dans *Coordonnées*, le champ « Numéro WhatsApp » s'écrit sans `+` ni espaces : par exemple `212600000000`.
+Dans *Coordonnées*, le champ « Numéro WhatsApp » s'écrit sans `+` ni espaces : par exemple `4915566400945`.

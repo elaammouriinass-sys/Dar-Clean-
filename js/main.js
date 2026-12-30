@@ -5,9 +5,9 @@
 
 const CONFIG = {
   entreprise: "Éclat Nettoyage",
-  // Numéro au format international, sans espaces ni "+" pour WhatsApp (ex. 212600000000)
-  whatsappNumero: "212600000000",
-  telephoneAffiche: "+212 6 00 00 00 00",
+  // Numéro au format international, sans espaces ni "+" pour WhatsApp (ex. 4915566400945)
+  whatsappNumero: "4915566400945",
+  telephoneAffiche: "+49 15566400945",
   emailContact: "contact@votre-domaine.com",
   instagramUrl: "https://www.instagram.com/votre-compte",
   facebookUrl: "https://www.facebook.com/votre-page",
