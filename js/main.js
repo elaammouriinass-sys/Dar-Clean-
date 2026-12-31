@@ -452,6 +452,26 @@ function construireMessage(data) {
   return lignes.filter(Boolean).join("\n");
 }
 
+// Réduit une photo (1280 px max, JPEG 80 %) et renvoie son contenu en base64 (sans préfixe).
+function compresserImage(fichier) {
+  return new Promise((resoudre, rejeter) => {
+    const url = URL.createObjectURL(fichier);
+    const img = new Image();
+    img.onload = () => {
+      const echelle = Math.min(1, 1280 / Math.max(img.width, img.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(img.width * echelle);
+      canvas.height = Math.round(img.height * echelle);
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(url);
+      const donnee = canvas.toDataURL("image/jpeg", 0.8);
+      resoudre(donnee.split(",")[1]);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rejeter(new Error("Image illisible")); };
+    img.src = url;
+  });
+}
+
 function initFormulaire() {
   const form = $("#booking-form");
   if (!form) return;
@@ -502,7 +522,10 @@ function initFormulaire() {
         Object.entries(data).forEach(([k, v]) => envoi.append(k, v));
         envoi.append("langue", LANG);
         envoi.append("_sujet", `Nouvelle demande – ${CONFIG.entreprise}`);
-        fichiersSelectionnes.forEach(f => envoi.append("photos", f, f.name));
+        // Photos réduites puis envoyées en base64 (photo1 à photo5) pour être enregistrées dans Drive
+        for (let i = 0; i < fichiersSelectionnes.length; i++) {
+          envoi.append("photo" + (i + 1), await compresserImage(fichiersSelectionnes[i]));
+        }
         // mode "no-cors" : Google Apps Script ne permet pas de lire la réponse ;
         // une erreur réseau sera quand même signalée par le bloc catch.
         await fetch(CONFIG.formEndpoint, { method: "POST", body: envoi, mode: "no-cors" });
