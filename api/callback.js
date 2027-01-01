@@ -23,7 +23,8 @@ module.exports = async (req, res) => {
   if (!donnees.access_token) {
     res.statusCode = 401;
     res.setHeader("Content-Type", "text/plain; charset=utf-8");
-    return res.end("La connexion GitHub a échoué. Recommencez depuis /admin/.");
+    const detail = donnees.error ? ` (${donnees.error})` : "";
+    return res.end("La connexion GitHub a échoué. Recommencez depuis /admin/." + detail);
   }
 
   const jeton = JSON.stringify({ token: donnees.access_token, provider: "github" });
